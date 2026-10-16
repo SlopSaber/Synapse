@@ -252,12 +252,12 @@ internal class LevelStartManager : IDisposable
         _nextLevelIsIsolated?.Invoke("Synapse");
         IntroSkipInstallationPatch.SkipNext = true;
 
-        StartStandardOrHeck(
 #if BEAT_SABER_1453
-            GameMode.Development,
+        const GameMode selectedGameMode = GameMode.Development;
 #else
-            "screw yo analytics",
+        const string selectedGameMode = "screw yo analytics";
 #endif
+        StartStandardOrHeck(selectedGameMode,
 #if !PRE_V1_37_1
             beatmapKey,
             beatmapLevel,
@@ -384,12 +384,12 @@ internal class LevelStartManager : IDisposable
     {
         if (_heckIntegrationManager != null)
         {
-            _heckIntegrationManager.StartPlayViewInterruptedLevel(
 #if BEAT_SABER_1453
-                gameMode.ToString(),
+            string heckGameMode = gameMode.ToString();
 #else
-                gameMode,
+            string heckGameMode = gameMode;
 #endif
+            _heckIntegrationManager.StartPlayViewInterruptedLevel(heckGameMode,
 #if !PRE_V1_37_1
                 beatmapKey,
                 beatmapLevel,
