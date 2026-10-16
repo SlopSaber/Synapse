@@ -12,6 +12,7 @@
 
     <ItemGroup>
       <LibraryPath Include="$(BeatSaberDir)\Beat Saber_Data\Managed" />
+      <LibraryPath Include="@(ReferencePath->'%(RootDir)%(Directory)')" KeepDuplicates="false" />
       <LibraryPath Include="$(BeatSaberDir)\Libs" />
       <LibraryPath Include="$(BeatSaberDir)\Plugins" />
     </ItemGroup>
