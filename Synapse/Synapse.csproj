@@ -36,7 +36,7 @@
   <ItemGroup>
     <Reference Include="netstandard" HintPath="$(GameDirectory)\Beat Saber_Data\Managed\netstandard.dll" Private="false" />
     <DependsOn Include="BeatSaberMarkupLanguage" Version="^1.6.3"/>
-    <DependsOn Include="BSIPA" Version="^4.2.2"/>
+    <DependsOn Include="BSIPA" Version="^5.0.0"/>
     <DependsOn Include="SiraUtil" Version="^3.0.5"/>
   </ItemGroup>
 
