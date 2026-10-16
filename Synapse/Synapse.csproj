@@ -24,6 +24,7 @@
     <Author>Aeroluna</Author>
     <Version>1.2.0</Version>
     <GameVersion>1.45.1</GameVersion>
+    <GameVersion Condition="$(Configuration.EndsWith('1.45.3'))">1.45.3</GameVersion>
     <Description>Connect with other players for live events with chatting, leaderboards, and synchronized play.</Description>
   </PropertyGroup>
   <PropertyGroup Condition="$(Configuration.EndsWith('1.45.0')) OR $(Configuration.EndsWith('1.45.1'))">
