@@ -311,7 +311,11 @@ internal sealed class MapDownloadingManager : IDisposable, ITickable
                         };
                     }
 
+#if BEAT_SABER_1453
+                    return new BeatmapKey(beatmapLevel.levelID, GameplayType.BeatSaber, characteristic, (BeatmapDifficulty)n.Difficulty);
+#else
                     return new BeatmapKey(beatmapLevel.levelID, characteristic, (BeatmapDifficulty)n.Difficulty);
+#endif
                 }).ToList();
 #else
             CustomPreviewBeatmapLevel beatmapLevel;

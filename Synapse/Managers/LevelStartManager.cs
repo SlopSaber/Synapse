@@ -253,7 +253,11 @@ internal class LevelStartManager : IDisposable
         IntroSkipInstallationPatch.SkipNext = true;
 
         StartStandardOrHeck(
+#if BEAT_SABER_1453
+            GameMode.Development,
+#else
             "screw yo analytics",
+#endif
 #if !PRE_V1_37_1
             beatmapKey,
             beatmapLevel,
@@ -327,7 +331,11 @@ internal class LevelStartManager : IDisposable
 
     // i wish i could use my StartStandardLevelParameters here
     private void StartStandardOrHeck(
+#if BEAT_SABER_1453
+        GameMode gameMode,
+#else
         string gameMode,
+#endif
 #if !PRE_V1_37_1
         in BeatmapKey beatmapKey,
         BeatmapLevel beatmapLevel,
@@ -377,7 +385,11 @@ internal class LevelStartManager : IDisposable
         if (_heckIntegrationManager != null)
         {
             _heckIntegrationManager.StartPlayViewInterruptedLevel(
+#if BEAT_SABER_1453
+                gameMode.ToString(),
+#else
                 gameMode,
+#endif
 #if !PRE_V1_37_1
                 beatmapKey,
                 beatmapLevel,

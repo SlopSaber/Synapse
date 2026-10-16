@@ -438,7 +438,11 @@ internal class EventFlowCoordinator : FlowCoordinator
             ViewController.AnimationDirection.Horizontal,
             true);
 
+#if BEAT_SABER_1453
+        _ = SubmitScore(map, levelCompletionResults.score.modified, ScorePercentageHelper.ScorePercentage);
+#else
         _ = SubmitScore(map, levelCompletionResults.modifiedScore, ScorePercentageHelper.ScorePercentage);
+#endif
     }
 
     private void HandleResultsViewControllerContinueButtonPressed(ResultsViewController viewController)
