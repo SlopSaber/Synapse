@@ -257,7 +257,8 @@ internal class LevelStartManager : IDisposable
 #else
         const string selectedGameMode = "screw yo analytics";
 #endif
-        StartStandardOrHeck(selectedGameMode,
+        StartStandardOrHeck(
+            selectedGameMode,
 #if !PRE_V1_37_1
             beatmapKey,
             beatmapLevel,
@@ -389,7 +390,8 @@ internal class LevelStartManager : IDisposable
 #else
             string heckGameMode = gameMode;
 #endif
-            _heckIntegrationManager.StartPlayViewInterruptedLevel(heckGameMode,
+            _heckIntegrationManager.StartPlayViewInterruptedLevel(
+                heckGameMode,
 #if !PRE_V1_37_1
                 beatmapKey,
                 beatmapLevel,
