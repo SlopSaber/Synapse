@@ -23,7 +23,9 @@ internal class ListingManager : IInitializable
 
     private Task? _initializeTask;
     private DateTime _nextAttemptUtc;
+#if DEBUG
     private bool _reportedUnavailable;
+#endif
     private string? _lastAttemptUrl;
 
     [UsedImplicitly]
@@ -144,15 +146,19 @@ internal class ListingManager : IInitializable
                 _nextAttemptUtc = DateTime.UtcNow.AddMinutes(5);
                 ClearListing();
                 string unavailable = $"Listing endpoint [{url}] is unavailable (HTTP {www.responseCode}); checking again after five minutes.";
-                if (_reportedUnavailable)
-                {
-                    _log.Debug(unavailable);
-                }
-                else
+#if DEBUG
+                if (!_reportedUnavailable)
                 {
                     _reportedUnavailable = true;
                     _log.Warn(unavailable);
                 }
+                else
+                {
+                    _log.Debug(unavailable);
+                }
+#else
+                _log.Debug(unavailable);
+#endif
 
                 return;
             }
