@@ -149,15 +149,21 @@ public abstract class AsyncTcpClient : IDisposable
             {
                 try
                 {
-#if NET
-                    int readLength = await Stream.ReadAsync(lengthBuffer, token);
-#else
-                    int readLength = await Stream.ReadAsync(lengthBuffer, 0, lengthBuffer.Length, token);
-#endif
-                    token.ThrowIfCancellationRequested();
-                    if (readLength != lengthBuffer.Length)
+                    int headerOffset = 0;
+                    while (headerOffset < lengthBuffer.Length)
                     {
-                        throw new EndOfStreamException();
+#if NET
+                        int readLength = await Stream.ReadAsync(lengthBuffer.AsMemory(headerOffset, lengthBuffer.Length - headerOffset), token);
+#else
+                        int readLength = await Stream.ReadAsync(lengthBuffer, headerOffset, lengthBuffer.Length - headerOffset, token);
+#endif
+                        token.ThrowIfCancellationRequested();
+                        if (readLength == 0)
+                        {
+                            throw new EndOfStreamException();
+                        }
+
+                        headerOffset += readLength;
                     }
 
                     ushort messageLength = BitConverter.ToUInt16(lengthBuffer, 0);
