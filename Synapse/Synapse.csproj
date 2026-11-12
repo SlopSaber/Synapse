@@ -15,7 +15,7 @@
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <DefineConstants>$(DefineConstants);LATEST</DefineConstants>
-    <Configurations>Debug-1.29.1;Release-1.29.1;Debug-1.34.2;Release-1.34.2;Debug-1.37.1;Release-1.37.1;Debug-1.40.8;Release-1.40.8;Debug-1.42.1;Release-1.42.1;Debug-1.45.0;Release-1.45.0;Debug-1.45.1;Release-1.45.1;Debug-1.45.3;Release-1.45.3</Configurations>
+    <Configurations>Debug-1.29.1;Release-1.29.1;Debug-1.34.2;Release-1.34.2;Debug-1.37.1;Release-1.37.1;Debug-1.40.8;Release-1.40.8;Debug-1.42.1;Release-1.42.1;Debug-1.45.0;Release-1.45.0;Debug-1.45.1;Release-1.45.1;Debug-1.45.3;Release-1.45.3;Debug-1.46.0;Release-1.46.0</Configurations>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -24,13 +24,17 @@
     <Author>Aeroluna</Author>
     <Version>1.2.0</Version>
     <GameVersion>1.45.1</GameVersion>
-    <GameVersion Condition="$(Configuration.EndsWith('1.45.3'))">1.45.3</GameVersion>
+    <GameVersion Condition="($(Configuration.EndsWith('1.45.3'))) AND '$(GameVersion)' != '1.46.0'">1.45.3</GameVersion>
+<GameVersion Condition="($(Configuration.EndsWith('1.46.0'))) AND '$(GameVersion)' == '1.46.0'">1.46.0</GameVersion>
     <Description>Connect with other players for live events with chatting, leaderboards, and synchronized play.</Description>
   </PropertyGroup>
   <PropertyGroup Condition="$(Configuration.EndsWith('1.45.0')) OR $(Configuration.EndsWith('1.45.1'))">
     <DefineConstants>$(DefineConstants);MODERN_GAME_UI</DefineConstants>
   </PropertyGroup>
-<PropertyGroup Condition="$(Configuration.EndsWith('1.45.0')) OR $(Configuration.EndsWith('1.45.3'))">
+<PropertyGroup Condition="($(Configuration.EndsWith('1.45.0')) OR $(Configuration.EndsWith('1.45.3'))) AND '$(GameVersion)' != '1.46.0'">
+    <DefineConstants>$(DefineConstants);MODERN_GAME_UI</DefineConstants>
+  </PropertyGroup>
+<PropertyGroup Condition="($(Configuration.EndsWith('1.45.0')) OR $(Configuration.EndsWith('1.46.0'))) AND '$(GameVersion)' == '1.46.0'">
     <DefineConstants>$(DefineConstants);MODERN_GAME_UI</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
