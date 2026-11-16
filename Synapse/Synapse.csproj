@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project>
   <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
   <PropertyGroup>
@@ -14,7 +14,6 @@
     <OutputType>Library</OutputType>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
-    <DefineConstants>$(DefineConstants);LATEST</DefineConstants>
     <Configurations>Debug-1.29.1;Release-1.29.1;Debug-1.34.2;Release-1.34.2;Debug-1.37.1;Release-1.37.1;Debug-1.40.8;Release-1.40.8;Debug-1.42.1;Release-1.42.1;Debug-1.45.0;Release-1.45.0;Debug-1.45.1;Release-1.45.1;Debug-1.45.3;Release-1.45.3;Debug-1.46.0;Release-1.46.0</Configurations>
   </PropertyGroup>
 
@@ -115,6 +114,22 @@
     <PackageReference Include="ILRepack.Lib.MSBuild.Task" Version="2.0.34.2" PrivateAssets="all" IncludeAssets="build; contentfiles; analyzers; buildtransitive"/>
     <PackageReference Include="LunaBSMod.Tasks" Version="1.1.0" PrivateAssets="all" IncludeAssets="build; contentfiles; analyzers; buildtransitive"/>
     <PackageReference Include="StyleCop.Analyzers" Version="1.2.0-beta.556"/>
+  </ItemGroup>
+  <PropertyGroup>
+    <LegatoSourceVersion>1.45.3</LegatoSourceVersion>
+    <LegatoTargetVersion Condition="'$(LegatoTargetVersion)' == ''">$(GameVersion)</LegatoTargetVersion>
+    <LegatoReferenceRoot>$(GameDirectory)</LegatoReferenceRoot>
+    <OutputPath>bin\$(LegatoTargetVersion)\$(Configuration)\</OutputPath>
+    <LegatoEnablePolyfills>false</LegatoEnablePolyfills>
+    <LegatoEnableAutoAdapters>false</LegatoEnableAutoAdapters>
+    <LegatoEnableReferenceShims>false</LegatoEnableReferenceShims>
+    <LegatoEnableHeckProfiles>true</LegatoEnableHeckProfiles>
+    <LegatoEnableNativeTypeAliases>true</LegatoEnableNativeTypeAliases>
+    <LegatoEnableSynapseProviders>true</LegatoEnableSynapseProviders>
+    <LegatoEnableJsonCompatibility>true</LegatoEnableJsonCompatibility>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="LegatoBS" Version="0.1.2-local.111" PrivateAssets="all" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
   <Import Project="..\BSIPA.Layout.targets" Condition="Exists('$(GameDirectory)\IPA\Data\Managed\IPA.Loader.dll') OR Exists('$(BeatSaberDir)\IPA\Data\Managed\IPA.Loader.dll')" />

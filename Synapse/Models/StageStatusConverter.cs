@@ -5,7 +5,7 @@ using Synapse.Networking.Models;
 
 namespace Synapse.Models;
 
-public class StageStatusConverter : JsonConverter<IStageStatus>
+public class StageStatusConverter : Legato.Json.TypedJsonConverter<IStageStatus>
 {
     public override bool CanWrite => false;
 
