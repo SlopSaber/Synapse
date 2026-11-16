@@ -1,4 +1,4 @@
-﻿<Project>
+<Project>
   <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
   <PropertyGroup>
     <TargetFrameworks>net48;net8.0</TargetFrameworks>
@@ -15,6 +15,16 @@
 
   <ItemGroup Condition = "'$(TargetFramework)' == 'net8.0'">
     <PackageReference Include="Microsoft.IO.RecyclableMemoryStream" Version="3.0.1" />
+  </ItemGroup>
+  <PropertyGroup>
+    <GameVersion Condition="'$(GameVersion)' == ''">1.46.0</GameVersion>
+    <LegatoSourceVersion>1.45.3</LegatoSourceVersion>
+    <LegatoTargetVersion Condition="'$(LegatoTargetVersion)' == ''">$(GameVersion)</LegatoTargetVersion>
+    <LegatoMetadataOnly>true</LegatoMetadataOnly>
+    <OutputPath>bin\$(LegatoTargetVersion)\$(Configuration)\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="LegatoBS" Version="0.1.2-local.65" PrivateAssets="all" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
   <Import Project="..\BSIPA.Layout.targets" Condition="Exists('$(GameDirectory)\IPA\Data\Managed\IPA.Loader.dll') OR Exists('$(BeatSaberDir)\IPA\Data\Managed\IPA.Loader.dll')" />
