@@ -14,13 +14,10 @@ internal static class JsonSettings
         {
             new StageStatusConverter()
         },
-        ContractResolver = new PrivateResolver
-        {
-            NamingStrategy = new CamelCaseNamingStrategy()
-        }
+        ContractResolver = new PrivateResolver()
     };
 
-    private class PrivateResolver : CamelCasePropertyNamesContractResolver
+    private class PrivateResolver : Legato.Json.CamelCaseContractResolver
     {
         protected override JsonProperty CreateProperty(MemberInfo member, MemberSerialization memberSerialization)
         {

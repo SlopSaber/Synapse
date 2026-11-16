@@ -126,10 +126,11 @@
     <LegatoEnableHeckProfiles>true</LegatoEnableHeckProfiles>
     <LegatoEnableNativeTypeAliases>true</LegatoEnableNativeTypeAliases>
     <LegatoEnableSynapseProviders>true</LegatoEnableSynapseProviders>
+    <LegatoEnableTextWrapping>true</LegatoEnableTextWrapping>
     <LegatoEnableJsonCompatibility>true</LegatoEnableJsonCompatibility>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="LegatoBS" Version="0.1.2-local.111" PrivateAssets="all" />
+    <PackageReference Include="LegatoBS" Version="0.1.2-local.112" PrivateAssets="all" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
   <Import Project="..\BSIPA.Layout.targets" Condition="Exists('$(GameDirectory)\IPA\Data\Managed\IPA.Loader.dll') OR Exists('$(BeatSaberDir)\IPA\Data\Managed\IPA.Loader.dll')" />
