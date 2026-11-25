@@ -4,8 +4,11 @@
   <PropertyGroup>
     <ImportBSMTTargets>true</ImportBSMTTargets>
     <BSMTProjectType>BSIPA</BSMTProjectType>
-    <GameDirectory Condition="!$(Configuration.EndsWith('1.45.1')) AND '$(GameDirectory)' == ''">$(BeatSaberDir)</GameDirectory>
-    <GameDirectory Condition="$(Configuration.EndsWith('1.45.1'))">D:\BSManager\BSInstances\1.45.1</GameDirectory>
+    <GameVersion Condition="'$(GameVersion)' == '' AND '$(LegatoTargetVersion)' != ''">$(LegatoTargetVersion)</GameVersion>
+    <GameVersion Condition="'$(GameVersion)' == '' AND $([System.Text.RegularExpressions.Regex]::IsMatch('$(Configuration)', '-\d+\.\d+\.\d+(p\d+)?$'))">$([System.Text.RegularExpressions.Regex]::Replace('$(Configuration)', '^.*-', ''))</GameVersion>
+    <GameVersion Condition="'$(GameVersion)' == ''">1.45.1</GameVersion>
+    <GameDirectory Condition="'$(GameDirectory)' == ''">$(BeatSaberDir)</GameDirectory>
+    <GameDirectory Condition="'$(GameDirectory)' == '' AND '$(GameVersion)' == '1.45.1'">D:\BSManager\BSInstances\1.45.1</GameDirectory>
     <CopyPDB>false</CopyPDB>
     <DisableCopyToGame Condition="$(Configuration.EndsWith('1.45.1'))">false</DisableCopyToGame>
     <TargetFramework>net48</TargetFramework>
@@ -22,18 +25,9 @@
     <PluginName>Synapse</PluginName>
     <Author>Aeroluna</Author>
     <Version>1.2.0</Version>
-    <GameVersion>1.45.1</GameVersion>
-    <GameVersion Condition="($(Configuration.EndsWith('1.45.3'))) AND '$(GameVersion)' != '1.46.0'">1.45.3</GameVersion>
-<GameVersion Condition="($(Configuration.EndsWith('1.46.0'))) AND '$(GameVersion)' == '1.46.0'">1.46.0</GameVersion>
     <Description>Connect with other players for live events with chatting, leaderboards, and synchronized play.</Description>
   </PropertyGroup>
-  <PropertyGroup Condition="$(Configuration.EndsWith('1.45.0')) OR $(Configuration.EndsWith('1.45.1'))">
-    <DefineConstants>$(DefineConstants);MODERN_GAME_UI</DefineConstants>
-  </PropertyGroup>
-<PropertyGroup Condition="($(Configuration.EndsWith('1.45.0')) OR $(Configuration.EndsWith('1.45.3'))) AND '$(GameVersion)' != '1.46.0'">
-    <DefineConstants>$(DefineConstants);MODERN_GAME_UI</DefineConstants>
-  </PropertyGroup>
-<PropertyGroup Condition="($(Configuration.EndsWith('1.45.0')) OR $(Configuration.EndsWith('1.46.0'))) AND '$(GameVersion)' == '1.46.0'">
+  <PropertyGroup Condition="$([MSBuild]::VersionGreaterThanOrEquals($([System.Text.RegularExpressions.Regex]::Replace('$(GameVersion)', 'p\d+$', '')), '1.45.0'))">
     <DefineConstants>$(DefineConstants);MODERN_GAME_UI</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
@@ -131,7 +125,7 @@
     <LegatoEnableJsonCompatibility>true</LegatoEnableJsonCompatibility>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="LegatoBS" Version="0.1.2-local.320" PrivateAssets="all" />
+    <PackageReference Include="LegatoBS" Version="0.1.2-chaos.41" PrivateAssets="all" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
   <Import Project="..\BSIPA.Layout.targets" Condition="Exists('$(GameDirectory)\IPA\Data\Managed\IPA.Loader.dll') OR Exists('$(BeatSaberDir)\IPA\Data\Managed\IPA.Loader.dll')" />
