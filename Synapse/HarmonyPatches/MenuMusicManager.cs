@@ -25,7 +25,11 @@ internal class MenuMusicManager : IAffinity
             _menuMusicDisabled = value;
             if (value)
             {
+#if LEGATO_BEFORE_MULTIPLAYER
+                _songPreviewPlayer.FadeOut();
+#else
                 _songPreviewPlayer.FadeOut(1);
+#endif
             }
             else
             {

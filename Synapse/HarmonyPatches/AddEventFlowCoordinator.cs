@@ -1,6 +1,9 @@
 ﻿using SiraUtil.Affinity;
 using Synapse.Managers;
 using Synapse.Views;
+#if LEGATO_BEFORE_MULTIPLAYER
+using HMUI;
+#endif
 
 namespace Synapse.HarmonyPatches;
 
@@ -22,8 +25,14 @@ internal class AddEventFlowCoordinator : IAffinity
 
     [AffinityPrefix]
     [AffinityPatch(typeof(MainFlowCoordinator), nameof(MainFlowCoordinator.DidActivate))]
+#if LEGATO_BEFORE_MULTIPLAYER
+    private void DidActivate(FlowCoordinator.ActivationType activationType)
+    {
+        bool addedToHierarchy = activationType == FlowCoordinator.ActivationType.AddedToHierarchy;
+#else
     private void DidActivate(bool addedToHierarchy)
     {
+#endif
         if (addedToHierarchy)
         {
             _eventFlowCoordinator.Finished += HandleEventFlowCoordinatorDidFinish;
@@ -32,8 +41,14 @@ internal class AddEventFlowCoordinator : IAffinity
 
     [AffinityPrefix]
     [AffinityPatch(typeof(MainFlowCoordinator), nameof(MainFlowCoordinator.DidDeactivate))]
+#if LEGATO_BEFORE_MULTIPLAYER
+    private void DidDeactivate(FlowCoordinator.DeactivationType deactivationType)
+    {
+        bool removedFromHierarchy = deactivationType == FlowCoordinator.DeactivationType.RemovedFromHierarchy;
+#else
     private void DidDeactivate(bool removedFromHierarchy)
     {
+#endif
         if (removedFromHierarchy)
         {
             _eventFlowCoordinator.Finished -= HandleEventFlowCoordinatorDidFinish;
@@ -42,7 +57,11 @@ internal class AddEventFlowCoordinator : IAffinity
 
     private void HandleEventFlowCoordinatorDidFinish(EventFlowCoordinator flowCoordinator)
     {
+#if LEGATO_BEFORE_MULTIPLAYER
+        _mainFlowCoordinator.DismissFlowCoordinator(flowCoordinator, null, false);
+#else
         _mainFlowCoordinator.DismissFlowCoordinator(flowCoordinator);
+#endif
     }
 
     [AffinityPrefix]
@@ -53,7 +72,11 @@ internal class AddEventFlowCoordinator : IAffinity
     {
         if ((int)subMenuType == 13 && _promoManager.Active)
         {
+#if LEGATO_BEFORE_MULTIPLAYER
+            __instance.PresentFlowCoordinator(_eventFlowCoordinator, null, false, false);
+#else
             __instance.PresentFlowCoordinator(_eventFlowCoordinator);
+#endif
         }
     }
 }

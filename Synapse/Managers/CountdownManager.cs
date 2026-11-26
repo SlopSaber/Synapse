@@ -86,6 +86,13 @@ internal class CountdownManager : ITickable, IInitializable, IDisposable
     {
         _networkManager.StartTimeUpdated -= OnStartTimeUpdated;
         _networkManager.Closed -= OnClosed;
+#if LEGATO_BEFORE_MULTIPLAYER
+        if (_gongAudioSource != null)
+        {
+            Object.Destroy(_gongAudioSource.clip);
+            Object.Destroy(_gongAudioSource.gameObject);
+        }
+#endif
     }
 
     public void Initialize()
@@ -98,7 +105,11 @@ internal class CountdownManager : ITickable, IInitializable, IDisposable
         gong.volume = 0.4f;
         gong.playOnAwake = false;
         gong.bypassEffects = true;
+#if LEGATO_BEFORE_MULTIPLAYER
+        gong.clip = CreateCountdownCue();
+#else
         gong.clip = Resources.FindObjectsOfTypeAll<CountdownController>().First()._audioSource.clip;
+#endif
         _gongAudioSource = gong;
         AudioSource count = gameObject.AddComponent<AudioSource>();
         count.outputAudioMixerGroup = outputAudioMixerGroup;
@@ -177,6 +188,25 @@ internal class CountdownManager : ITickable, IInitializable, IDisposable
     {
         _lastSent = string.Empty;
     }
+
+#if LEGATO_BEFORE_MULTIPLAYER
+    private static AudioClip CreateCountdownCue()
+    {
+        const int sampleRate = 44100;
+        float[] samples = new float[sampleRate * 3 / 4];
+        for (int index = 0; index < samples.Length; index++)
+        {
+            float time = (float)index / sampleRate;
+            float phase = 2 * Mathf.PI * time;
+            float envelope = Mathf.Min(time * 150, 1) * Mathf.Exp(-7 * time);
+            samples[index] = envelope * ((0.45f * Mathf.Sin(392 * phase)) + (0.2f * Mathf.Sin(588 * phase)));
+        }
+
+        AudioClip clip = AudioClip.Create("Synapse Countdown Cue", samples.Length, 1, sampleRate, false);
+        clip.SetData(samples, 0);
+        return clip;
+    }
+#endif
 
 #if LEGATO_BEFORE_MULTIPLAYER
     private async Task LoadAudio()

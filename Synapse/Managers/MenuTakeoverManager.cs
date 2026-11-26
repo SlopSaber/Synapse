@@ -29,7 +29,13 @@ internal class MenuTakeoverManager : IDisposable, ITickable
     private readonly GlobalParticleManager.ParticleHold _particleHold;
     private readonly CancellationTokenManager _cancellationTokenManager;
 
+#if LEGATO_BEFORE_MULTIPLAYER
+    private readonly LegacyMenuEnvironment _menuEnvironment;
+    private GameObject? _hiddenMenuLogo;
+    private bool _menuLogoWasActive;
+#else
     private readonly GameObject[] _menuLogo;
+#endif
 
     private BundleInfo? _bundleInfo;
     private uint? _lastHash;
@@ -47,7 +53,11 @@ internal class MenuTakeoverManager : IDisposable, ITickable
         Config config,
         IInstantiator instantiator,
         ListingManager listingManager,
+#if LEGATO_BEFORE_MULTIPLAYER
+        LegacyMenuEnvironment menuEnvironmentManager,
+#else
         MenuEnvironmentManager menuEnvironmentManager,
+#endif
         GlobalParticleManager.ParticleHold particleHold,
         CancellationTokenManager cancellationTokenManager)
     {
@@ -60,6 +70,11 @@ internal class MenuTakeoverManager : IDisposable, ITickable
         _cancellationTokenManager = cancellationTokenManager;
         listingManager.ListingFound += OnListingFound;
 
+#if LEGATO_BEFORE_MULTIPLAYER
+        _menuEnvironment = menuEnvironmentManager;
+        _enabled = _menuEnvironment.StockVisible;
+        _menuEnvironment.StockVisibilityChanged += OnStockVisibilityChanged;
+#else
         GameObject? menu = menuEnvironmentManager._data
             .FirstOrDefault(n => n.menuEnvironmentType == MenuEnvironmentManager.MenuEnvironmentType.Default)
             ?.wrapper;
@@ -78,6 +93,7 @@ internal class MenuTakeoverManager : IDisposable, ITickable
         {
             _menuLogo = [];
         }
+#endif
     }
 
     internal bool Enabled
@@ -114,7 +130,12 @@ internal class MenuTakeoverManager : IDisposable, ITickable
 
     public void Dispose()
     {
+        _config.Updated -= OnConfigUpdated;
         _listingManager.ListingFound -= OnListingFound;
+#if LEGATO_BEFORE_MULTIPLAYER
+        _menuEnvironment.StockVisibilityChanged -= OnStockVisibilityChanged;
+        RestoreMenuLogo();
+#endif
     }
 
     private void Refresh()
@@ -129,11 +150,40 @@ internal class MenuTakeoverManager : IDisposable, ITickable
 
         _particleHold.DustDisabled = doEnable && _disableDust;
 
+#if LEGATO_BEFORE_MULTIPLAYER
+        if (doEnable && _disableLogo)
+        {
+            if (_hiddenMenuLogo == null && _menuEnvironment.FindLogo() is { } logo)
+            {
+                _hiddenMenuLogo = logo;
+                _menuLogoWasActive = logo.activeSelf;
+                logo.SetActive(false);
+            }
+        }
+        else
+        {
+            RestoreMenuLogo();
+        }
+#else
         foreach (GameObject gameObject in _menuLogo)
         {
             gameObject.SetActive(!(doEnable && _disableLogo));
         }
+#endif
     }
+
+#if LEGATO_BEFORE_MULTIPLAYER
+    private void OnStockVisibilityChanged(bool visible) => Enabled = visible;
+
+    private void RestoreMenuLogo()
+    {
+        if (_hiddenMenuLogo != null)
+        {
+            _hiddenMenuLogo.SetActive(_menuLogoWasActive);
+            _hiddenMenuLogo = null;
+        }
+    }
+#endif
 
     private void OnConfigUpdated()
     {
@@ -149,6 +199,10 @@ internal class MenuTakeoverManager : IDisposable, ITickable
 
         Object.Destroy(_prefab);
         _prefab = null;
+#if LEGATO_BEFORE_MULTIPLAYER
+        RestoreMenuLogo();
+        _particleHold.DustDisabled = false;
+#endif
     }
 
     private async Task Download(string filePath, Listing? listing)

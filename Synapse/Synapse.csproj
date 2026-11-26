@@ -103,7 +103,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Resources\**\*.*" />
+    <EmbeddedResource Include="Resources\**\*.*" Exclude="Resources\Profiles\**\*.*" />
+    <LegatoProfileResource Include="Resources\Profiles\1.11.1\LobbyChat.bsml"
+                           Profile="1.11.1"
+                           Replaces="Resources\LobbyChat.bsml"
+                           LogicalName="Synapse.Resources.LobbyChat.bsml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -123,13 +127,17 @@
     <LegatoEnableHeckProfiles>true</LegatoEnableHeckProfiles>
     <LegatoEnableNativeTypeAliases>true</LegatoEnableNativeTypeAliases>
     <LegatoEnableSynapseProviders>true</LegatoEnableSynapseProviders>
+    <LegatoEnablePlatformAuthentication Condition="'$(LegatoTargetVersion)' == '1.11.1'">true</LegatoEnablePlatformAuthentication>
     <LegatoEnableSerializedBeatmapKeys>true</LegatoEnableSerializedBeatmapKeys>
     <LegatoEnableTextWrapping>true</LegatoEnableTextWrapping>
     <LegatoEnableJsonCompatibility>true</LegatoEnableJsonCompatibility>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="LegatoBS" Version="0.1.2-chaos.53" PrivateAssets="all" Condition="'$(LegatoTargetVersion)' != '1.11.1'" />
-    <PackageReference Include="LegatoBS" Version="0.1.2-chaos.201" PrivateAssets="all" Condition="'$(LegatoTargetVersion)' == '1.11.1'" />
+    <PackageReference Include="LegatoBS" Version="0.1.2-chaos.206" PrivateAssets="all" Condition="'$(LegatoTargetVersion)' == '1.11.1'" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(LegatoTargetVersion)' == '1.11.1'">
+    <Compile Remove="KeyboardKeyer\**\*.cs;Controllers\KeyboardOpener.cs;Controllers\OkRelay.cs;HarmonyPatches\AssignOkRelay.cs" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
   <Import Project="..\BSIPA.Layout.targets" Condition="Exists('$(GameDirectory)\IPA\Data\Managed\IPA.Loader.dll') OR Exists('$(BeatSaberDir)\IPA\Data\Managed\IPA.Loader.dll')" />

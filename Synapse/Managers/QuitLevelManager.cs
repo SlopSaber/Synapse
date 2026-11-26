@@ -41,10 +41,21 @@ internal class QuitLevelManager : IDisposable
 
     private void StopLevel()
     {
+#if LEGATO_BEFORE_MULTIPLAYER
+        UnityMainThreadTaskScheduler.Factory.StartNew(
+            () =>
+            {
+                LevelCompletionResults results = _prepareLevelCompletionResults.FillLevelCompletionResults(
+                    LevelCompletionResults.LevelEndStateType.None,
+                    LevelCompletionResults.LevelEndAction.None);
+                _standardLevelScenesTransitionSetupData.Finish(results);
+            });
+#else
         LevelCompletionResults levelCompletionResults = _prepareLevelCompletionResults.FillLevelCompletionResults(
             LevelCompletionResults.LevelEndStateType.Incomplete,
             LevelCompletionResults.LevelEndAction.None);
         UnityMainThreadTaskScheduler.Factory.StartNew(
             () => { _standardLevelScenesTransitionSetupData.Finish(levelCompletionResults); });
+#endif
     }
 }

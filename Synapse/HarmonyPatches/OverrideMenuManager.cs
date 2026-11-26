@@ -3,6 +3,7 @@ using Synapse.Managers;
 
 namespace Synapse.HarmonyPatches;
 
+#if !LEGATO_BEFORE_MULTIPLAYER
 internal class OverrideMenuManager : IAffinity
 {
     private readonly MenuTakeoverManager _menuTakeoverManager;
@@ -19,3 +20,4 @@ internal class OverrideMenuManager : IAffinity
         _menuTakeoverManager.Enabled = menuEnvironmentType == MenuEnvironmentManager.MenuEnvironmentType.Default;
     }
 }
+#endif

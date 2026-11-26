@@ -150,8 +150,10 @@ internal class NotificationManager : MonoBehaviour
             DontDestroyOnLoad(gameObject);
 
             Canvas canvas = gameObject.AddComponent<Canvas>();
+#if !LEGATO_BEFORE_MULTIPLAYER
             CurvedCanvasSettings curvedCanvasSettings = gameObject.AddComponent<CurvedCanvasSettings>();
             curvedCanvasSettings.SetRadius(800);
+#endif
             canvas.renderMode = RenderMode.WorldSpace;
             RectTransform rectTransform = (RectTransform)canvas.transform;
             rectTransform.localScale = new Vector3(0.01f, 0.01f, 0.01f);

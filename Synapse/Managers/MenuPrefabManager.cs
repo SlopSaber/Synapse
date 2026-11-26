@@ -32,7 +32,11 @@ internal class MenuPrefabManager : IDisposable
     private readonly CameraDepthTextureManager _cameraDepthTextureManager;
 
     private readonly SiraLog _log;
+#if LEGATO_BEFORE_MULTIPLAYER
+    private readonly LegacyMenuEnvironment _menuEnvironmentManager;
+#else
     private readonly MenuEnvironmentManager _menuEnvironmentManager;
+#endif
 
     private bool _active;
     private bool _lastActive;
@@ -52,7 +56,11 @@ internal class MenuPrefabManager : IDisposable
         ListingManager listingManager,
         NetworkManager networkManager,
         CameraDepthTextureManager cameraDepthTextureManager,
+#if LEGATO_BEFORE_MULTIPLAYER
+        LegacyMenuEnvironment menuEnvironmentManager,
+#else
         MenuEnvironmentManager menuEnvironmentManager,
+#endif
         CancellationTokenManager cancellationTokenManager,
         GlobalParticleManager.ParticleHold particleHold,
         MenuMusicManager menuMusicManager)
@@ -94,6 +102,9 @@ internal class MenuPrefabManager : IDisposable
 
     public void Dispose()
     {
+#if LEGATO_BEFORE_MULTIPLAYER
+        _menuEnvironmentManager.SetStockVisible(true);
+#endif
         _listingManager.ListingFound -= OnListingFound;
         _networkManager.EliminatedUpdated -= Refresh;
     }
@@ -107,6 +118,9 @@ internal class MenuPrefabManager : IDisposable
         {
             Object.Destroy(_prefab);
             _prefab = null;
+#if LEGATO_BEFORE_MULTIPLAYER
+            _menuEnvironmentManager.SetStockVisible(true);
+#endif
         }
     }
 
@@ -214,6 +228,9 @@ internal class MenuPrefabManager : IDisposable
         }
 
         _prefab.SetActive(_active);
+#if LEGATO_BEFORE_MULTIPLAYER
+        _menuEnvironmentManager.SetStockVisible(!_active);
+#endif
     }
 
     private void Refresh()
@@ -228,6 +245,10 @@ internal class MenuPrefabManager : IDisposable
         _particleHold.DustDisabled = _active && (_lobbyInfo?.DisableDust ?? false);
         _particleHold.SmokeDisabled = _active && (_lobbyInfo?.DisableSmoke ?? false);
         _menuMusicManager.MenuMusicDisabled = _active;
+#if LEGATO_BEFORE_MULTIPLAYER
+        _menuEnvironmentManager.SetStockVisible(!_active || _prefab == null);
+        SetPrefabActive(_active);
+#else
         if (_active)
         {
             SetPrefabActive(false);
@@ -241,6 +262,7 @@ internal class MenuPrefabManager : IDisposable
             _menuEnvironmentManager.ShowEnvironmentType(MenuEnvironmentManager.MenuEnvironmentType.Default);
             SetPrefabActive(false);
         }
+#endif
 
         if (Animator != null)
         {

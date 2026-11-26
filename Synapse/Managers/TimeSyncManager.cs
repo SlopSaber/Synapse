@@ -52,9 +52,15 @@ internal class TimeSyncManager : IDisposable
 
     internal float ElapsedSeconds => _stopwatch.ElapsedMilliseconds * 0.001f;
 
+#if LEGATO_BEFORE_MULTIPLAYER
+    internal float Latency => _latency.CurrentAverage;
+
+    internal float Offset => _serverOffset.CurrentAverage + Latency;
+#else
     internal float Latency => _latency.currentAverage;
 
     internal float Offset => _serverOffset.currentAverage + Latency;
+#endif
 
     internal float SyncTime => ElapsedSeconds + Offset;
 
@@ -157,7 +163,7 @@ internal class TimeSyncManager : IDisposable
         private int _count;
         private long _totalMilliseconds;
 
-        internal float currentAverage => _count == 0 ? 0f : (float)(_totalMilliseconds / (1000d * _count));
+        internal float CurrentAverage => _count == 0 ? 0f : (float)(_totalMilliseconds / (1000d * _count));
 
         internal void Update(float seconds)
         {

@@ -24,9 +24,16 @@ internal class EventLobbyNavigationViewController : NavigationController
 
     public event Action? OutroStarted;
 
+#if LEGATO_BEFORE_MULTIPLAYER
+    public override void DidActivate(bool firstActivation, ActivationType activationType)
+    {
+        base.DidActivate(firstActivation, activationType);
+        bool addedToHierarchy = activationType == ActivationType.AddedToHierarchy;
+#else
     public override void DidActivate(bool firstActivation, bool addedToHierarchy, bool screenSystemEnabling)
     {
         base.DidActivate(firstActivation, addedToHierarchy, screenSystemEnabling);
+#endif
 
         // ReSharper disable once InvertIf
         if (addedToHierarchy)
@@ -66,9 +73,16 @@ internal class EventLobbyNavigationViewController : NavigationController
         }
     }
 
+#if LEGATO_BEFORE_MULTIPLAYER
+    public override void DidDeactivate(DeactivationType deactivationType)
+    {
+        base.DidDeactivate(deactivationType);
+        bool removedFromHierarchy = deactivationType == DeactivationType.RemovedFromHierarchy;
+#else
     public override void DidDeactivate(bool removedFromHierarchy, bool screenSystemDisabling)
     {
         base.DidDeactivate(removedFromHierarchy, screenSystemDisabling);
+#endif
 
         // ReSharper disable once InvertIf
         if (removedFromHierarchy)

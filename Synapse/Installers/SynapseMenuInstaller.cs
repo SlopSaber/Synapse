@@ -40,7 +40,11 @@ internal class SynapseMenuInstaller : Installer
 
         Container.BindInterfacesTo<SettingsMenu>().AsSingle();
 
+#if LEGATO_BEFORE_MULTIPLAYER
+        Container.BindInterfacesAndSelfTo<LegacyMenuEnvironment>().AsSingle();
+#else
         Container.BindInterfacesTo<OverrideMenuManager>().AsSingle();
+#endif
         Container.BindInterfacesAndSelfTo<MenuTakeoverManager>().AsSingle();
 
         Container.BindInterfacesAndSelfTo<MenuPrefabManager>().AsSingle();
