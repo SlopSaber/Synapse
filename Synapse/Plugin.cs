@@ -47,7 +47,8 @@ internal class Plugin
         zenjector.UseLogger(pluginLogger);
 
         string ver = Application.version;
-        GameVersion = ver.Remove(ver.IndexOf("_", StringComparison.Ordinal));
+        int suffixStart = ver.IndexOf('_');
+        GameVersion = suffixStart >= 0 ? ver.Remove(suffixStart) : ver;
     }
 
     internal static string GameVersion { get; private set; } = string.Empty;
