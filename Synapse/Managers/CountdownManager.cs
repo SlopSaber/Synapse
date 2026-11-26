@@ -2,6 +2,9 @@
 using System.IO;
 using System.Linq;
 using System.Reflection;
+#if LEGATO_BEFORE_MULTIPLAYER
+using System.Threading;
+#endif
 using System.Threading.Tasks;
 using SiraUtil.Logging;
 using Synapse.Extras;
@@ -42,7 +45,9 @@ internal class CountdownManager : ITickable, IInitializable, IDisposable
         SiraLog log,
         NetworkManager networkManager,
         TimeSyncManager timeSyncManager,
+#if !LEGATO_BEFORE_MULTIPLAYER
         AudioClipAsyncLoader audioClipAsyncLoader,
+#endif
         SongPreviewPlayer songPreviewPlayer,
         RainbowString rainbowString)
     {
@@ -54,7 +59,11 @@ internal class CountdownManager : ITickable, IInitializable, IDisposable
         networkManager.StartTimeUpdated += OnStartTimeUpdated;
         networkManager.Closed += OnClosed;
 
+#if LEGATO_BEFORE_MULTIPLAYER
+        _ = LoadAudio();
+#else
         _ = LoadAudio(audioClipAsyncLoader);
+#endif
     }
 
     internal event Action<string>? CountdownUpdated;
@@ -169,7 +178,11 @@ internal class CountdownManager : ITickable, IInitializable, IDisposable
         _lastSent = string.Empty;
     }
 
+#if LEGATO_BEFORE_MULTIPLAYER
+    private async Task LoadAudio()
+#else
     private async Task LoadAudio(AudioClipAsyncLoader audioClipAsyncLoader)
+#endif
     {
         try
         {
@@ -191,7 +204,11 @@ internal class CountdownManager : ITickable, IInitializable, IDisposable
                     await resource.CopyToAsync(file);
                 }
 
+#if LEGATO_BEFORE_MULTIPLAYER
+                _audioClips[i] = await MediaAsyncLoader.LoadAudioClipAsync(path, CancellationToken.None);
+#else
                 _audioClips[i] = await audioClipAsyncLoader.Load(path);
+#endif
             }
         }
         catch (Exception e)

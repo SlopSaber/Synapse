@@ -15,12 +15,20 @@ internal class ScrollViewScrollToEnd : MonoBehaviour
     }
 
     [HarmonyPostfix]
+#if LEGATO_BEFORE_MULTIPLAYER
+    [HarmonyPatch(typeof(ScrollView), "RefreshButtonsInteractibility")]
+#else
     [HarmonyPatch(typeof(ScrollView), nameof(ScrollView.RefreshButtons))]
+#endif
     private static void RefreshScrollToEnd(ScrollView __instance)
     {
+#if LEGATO_BEFORE_MULTIPLAYER
+        bool canScrollDown = __instance._dstPosY < __instance._contentHeight - __instance._viewport.rect.height - 0.001f;
+#else
+        bool canScrollDown = __instance._destinationPos < __instance.contentSize - __instance.scrollPageSize - 0.001f;
+#endif
         __instance
             .GetComponent<ScrollViewScrollToEnd>()
-            ?._target.SetActive(
-                __instance._destinationPos < __instance.contentSize - __instance.scrollPageSize - 0.001f);
+            ?._target.SetActive(canScrollDown);
     }
 }

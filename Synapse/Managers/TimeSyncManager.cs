@@ -148,4 +148,40 @@ internal class TimeSyncManager : IDisposable
         _pingTask = null;
         task.SetResult(null);
     }
+
+#if LEGATO_BEFORE_MULTIPLAYER
+    private sealed class RollingAverage(int window)
+    {
+        private readonly long[] _samples = new long[window];
+        private int _nextIndex;
+        private int _count;
+        private long _totalMilliseconds;
+
+        internal float currentAverage => _count == 0 ? 0f : (float)(_totalMilliseconds / (1000d * _count));
+
+        internal void Update(float seconds)
+        {
+            if (_count == _samples.Length)
+            {
+                _totalMilliseconds -= _samples[_nextIndex];
+            }
+            else
+            {
+                _count++;
+            }
+
+            long milliseconds = (long)(seconds * 1000f);
+            _samples[_nextIndex] = milliseconds;
+            _totalMilliseconds += milliseconds;
+            _nextIndex = (_nextIndex + 1) % _samples.Length;
+        }
+
+        internal void Reset()
+        {
+            _nextIndex = 0;
+            _count = 0;
+            _totalMilliseconds = 0;
+        }
+    }
+#endif
 }
