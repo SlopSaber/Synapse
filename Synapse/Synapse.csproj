@@ -134,7 +134,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="LegatoBS" Version="0.1.2-chaos.53" PrivateAssets="all" Condition="'$(LegatoTargetVersion)' != '1.11.1'" />
-    <PackageReference Include="LegatoBS" Version="0.1.2-chaos.206" PrivateAssets="all" Condition="'$(LegatoTargetVersion)' == '1.11.1'" />
+    <PackageReference Include="LegatoBS" Version="0.1.2-chaos.320" PrivateAssets="all" Condition="'$(LegatoTargetVersion)' == '1.11.1'" />
   </ItemGroup>
   <ItemGroup Condition="'$(LegatoTargetVersion)' == '1.11.1'">
     <Compile Remove="KeyboardKeyer\**\*.cs;Controllers\KeyboardOpener.cs;Controllers\OkRelay.cs;HarmonyPatches\AssignOkRelay.cs" />

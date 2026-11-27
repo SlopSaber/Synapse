@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Net.Sockets;
 using BeatSaberMarkupLanguage.Attributes;
 using BeatSaberMarkupLanguage.ViewControllers;
@@ -169,6 +169,11 @@ internal class EventLoadingViewController : BSMLAutomaticViewController
 
     private void Update()
     {
+        if (_loadingObject == null || _textObject == null)
+        {
+            return;
+        }
+
         _angle += Time.deltaTime * 200;
         _loadingObject.transform.localEulerAngles = new Vector3(0, 0, _angle);
         string text = _display switch
